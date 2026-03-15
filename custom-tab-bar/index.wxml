@@ -1,0 +1,5 @@
+<t-tab-bar bind:change="handleChange" split="{{false}}" theme="tag" value="{{value}}">
+    <t-tab-bar-item icon="home" value="home">首页</t-tab-bar-item>
+    <t-tab-bar-item icon="chart-bubble" value="ranking">排行榜</t-tab-bar-item>
+    <t-tab-bar-item icon="user" value="my">我的</t-tab-bar-item>
+</t-tab-bar>

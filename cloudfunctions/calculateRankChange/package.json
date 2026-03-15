@@ -1,0 +1,9 @@
+{
+  "name": "calculateRankChange",
+  "version": "1.0.0",
+  "description": "计算排行榜排名变化",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

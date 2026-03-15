@@ -1,0 +1,398 @@
+.house-detail-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+/* 顶部导航 */
+.header {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 80rpx 32rpx 32rpx;
+  position: relative;
+}
+
+.header-back {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.back-icon {
+  color: #ffffff;
+  font-size: 48rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.header-content {
+  flex: 1;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #ffffff;
+  display: block;
+}
+
+.header-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 8rpx;
+}
+
+/* 地图按钮 */
+.header-map {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  margin-right: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.header-map:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.map-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+/* 关注按钮 */
+.header-follow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  transition: all 0.3s ease;
+}
+
+.header-follow:active {
+  transform: scale(0.95);
+}
+
+.header-follow.followed {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.follow-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.follow-text {
+  font-size: 20rpx;
+  color: #ffffff;
+  margin-top: 4rpx;
+}
+
+/* 楼盘概览 */
+.project-overview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  margin: -20rpx 24rpx 0;
+  padding: 32rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(102, 126, 234, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.overview-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  border-right: 1rpx solid #f1f5f9;
+}
+
+.overview-item:last-child {
+  border-right: none;
+}
+
+.overview-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #667eea;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.overview-label {
+  font-size: 22rpx;
+  color: #718096;
+  margin-top: 8rpx;
+}
+
+/* 加载状态 */
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+/* 通用卡片样式 */
+.section-card {
+  background: #ffffff;
+  margin: 24rpx 24rpx 0;
+  padding: 28rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.06);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-header.clickable {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f1f5f9;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.section-tip {
+  font-size: 22rpx;
+  color: #a0aec0;
+}
+
+.section-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  border-radius: 50%;
+}
+
+.arrow-icon {
+  font-size: 36rpx;
+  color: #667eea;
+  font-weight: 300;
+}
+
+/* 总平图区域 */
+.masterplan-area {
+  width: 100%;
+  min-height: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7fafc;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.masterplan-image {
+  width: 100%;
+  height: 400rpx;
+}
+
+.masterplan-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.placeholder-text {
+  font-size: 26rpx;
+  color: #a0aec0;
+}
+
+/* 主力户型区域 */
+.main-layouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.layout-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 140rpx;
+  padding: 20rpx 28rpx;
+  background: linear-gradient(135deg, #8b9ef7 0%, #a78bfa 100%);
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(139, 158, 247, 0.25);
+  transition: all 0.3s ease;
+}
+
+.layout-item:active {
+  transform: scale(0.95);
+}
+
+.layout-area {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.layout-unit {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-left: 4rpx;
+}
+
+/* 面积段预览 */
+.area-preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 8rpx 0;
+}
+
+.area-preview-action {
+  font-size: 26rpx;
+  color: #667eea;
+}
+
+/* 项目动态 */
+.project-news {
+  background: #f7fafc;
+  padding: 24rpx;
+  border-radius: 12rpx;
+}
+
+.news-text {
+  font-size: 28rpx;
+  color: #4a5568;
+  line-height: 1.6;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #a0aec0;
+}
+
+/* 户型图悬浮窗 */
+.layout-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.layout-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.layout-modal-content {
+  width: 90%;
+  max-width: 650rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+}
+
+.layout-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.layout-modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.layout-modal-close {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.close-icon {
+  font-size: 36rpx;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.layout-modal-body {
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400rpx;
+}
+
+.layout-image {
+  width: 100%;
+  height: 500rpx;
+}
+
+.layout-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

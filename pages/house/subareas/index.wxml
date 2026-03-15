@@ -1,0 +1,77 @@
+<view class="subareas-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="header-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="header-content">
+      <text class="header-title">{{region}}</text>
+      <text class="header-subtitle">选择微板块</text>
+    </view>
+  </view>
+
+  <!-- 区域概览 -->
+  <view class="region-overview" wx:if="{{regionStats}}">
+    <view class="overview-card">
+      <text class="overview-value">{{regionStats.totalProjects}}</text>
+      <text class="overview-label">主要在售楼盘</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{regionStats.marchSubs}}</text>
+      <text class="overview-label">本月认购数</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{regionStats.totalInventory}}</text>
+      <text class="overview-label">库存套数</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="40px" text="加载中..." />
+  </view>
+
+  <!-- 微板块列表 -->
+  <view wx:else class="subareas-list">
+    <view class="section-title">
+      <text class="title-text">微板块列表</text>
+      <text class="title-hint">按均价从高到低排列</text>
+      <view class="title-line"></view>
+    </view>
+
+    <view class="subareas-content">
+      <view 
+        class="subarea-card" 
+        wx:for="{{subareas}}" 
+        wx:key="name"
+        data-subarea="{{item.name}}"
+        bindtap="goList"
+      >
+        <!-- 左侧信息 -->
+        <view class="card-left">
+          <view class="subarea-header">
+            <text class="subarea-name">{{item.name}}</text>
+            <text class="subarea-price" wx:if="{{item.avgPrice > 0}}">{{item.avgPrice.toFixed(2)}}</text>
+          </view>
+          <view class="subarea-stats">
+            <text class="stats-item">{{item.count}}楼盘</text>
+            <text class="stats-divider">·</text>
+            <text class="stats-item" wx:if="{{item.marchSubs}}">本月认购{{item.marchSubs}}套</text>
+            <text class="stats-divider">·</text>
+            <text class="stats-item" wx:if="{{item.totalInventory}}">存量{{item.totalInventory}}套</text>
+          </view>
+        </view>
+        
+        <!-- 右侧箭头 -->
+        <view class="card-right">
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && subareas.length === 0}}">
+    <text class="empty-text">该区域暂无微板块数据</text>
+  </view>
+</view>

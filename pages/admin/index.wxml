@@ -1,0 +1,256 @@
+<view class="container">
+  <!-- 上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">上传CSV文件</view>
+    <view class="upload-area" bindtap="chooseFile">
+      <view class="upload-icon">+</view>
+      <view class="upload-text">点击选择CSV文件</view>
+      <view class="upload-hint">格式需与 houseData.csv 相同</view>
+    </view>
+    
+    <!-- 进度显示 -->
+    <view class="progress-area" wx:if="{{uploading || importing}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{importProgress}}%"></view>
+      </view>
+      <view class="progress-text">
+        {{uploading ? '上传中...' : '导入中...'}} {{importProgress}}%
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近导入 -->
+  <view class="recent-section" wx:if="{{lastImport}}">
+    <view class="section-title">最近导入</view>
+    <view class="recent-card">
+      <view class="recent-info">
+        <view class="recent-file">{{lastImport.fileName}}</view>
+        <view class="recent-time">{{lastImport.createdAt}}</view>
+      </view>
+      <view class="recent-stats">
+        <view class="stat-item">
+          <view class="stat-value">{{lastImport.successCount || 0}}</view>
+          <view class="stat-label">成功</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{lastImport.errorCount || 0}}</view>
+          <view class="stat-label">失败</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{lastImport.durationText || '0s'}}</view>
+          <view class="stat-label">耗时</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导入历史 -->
+  <view class="history-section">
+    <view class="section-title">导入历史</view>
+    <view class="history-list" wx:if="{{importLogs.length > 0}}">
+      <view 
+        class="history-item" 
+        wx:for="{{importLogs}}" 
+        wx:key="_id"
+        data-log="{{item}}"
+        bindtap="viewLogDetail"
+      >
+        <view class="history-left">
+          <view class="history-name">{{item.fileName}}</view>
+          <view class="history-time">{{item.createdAt}}</view>
+        </view>
+        <view class="history-right">
+          <view class="history-status {{item.successCount > 0 ? 'success' : 'fail'}}">
+            {{item.successCount > 0 ? '成功' : '失败'}}
+          </view>
+          <view class="history-count">{{item.successCount || 0}}条</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>
+      暂无导入记录
+    </view>
+  </view>
+
+  <!-- 地图坐标生成 -->
+  <view class="upload-section">
+    <view class="section-title">地图坐标生成</view>
+    <view class="geocode-status" wx:if="{{geocodeStatus}}">
+      <view class="status-item">
+        <text class="status-label">总楼盘：</text>
+        <text class="status-value">{{geocodeStatus.total}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">已有坐标：</text>
+        <text class="status-value success">{{geocodeStatus.withLocation}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">缺少坐标：</text>
+        <text class="status-value warn">{{geocodeStatus.withoutLocation}}</text>
+      </view>
+    </view>
+    <view class="btn-group">
+      <button class="action-btn" bindtap="getGeocodeStatus" loading="{{geocodeLoading}}">查询状态</button>
+      <button class="action-btn primary" bindtap="generateGeocode" loading="{{geocodeGenerating}}">生成坐标</button>
+      <button class="action-btn danger" bindtap="forceGenerateGeocode" loading="{{geocodeGenerating}}">强制重新生成</button>
+    </view>
+    <view class="geocode-result" wx:if="{{geocodeResult}}">
+      <view class="result-summary">
+        成功: {{geocodeResult.success}} | 失败: {{geocodeResult.failed}} | 跳过: {{geocodeResult.skipped}}
+      </view>
+      <view class="result-errors" wx:if="{{geocodeResult.errors && geocodeResult.errors.length > 0}}">
+        <view class="error-title">失败列表:</view>
+        <view class="error-item" wx:for="{{geocodeResult.errors}}" wx:key="name">
+          {{item.name}} - {{item.reason}}
+        </view>
+      </view>
+    </view>
+    <view class="progress-area" wx:if="{{geocodeGenerating}}">
+      <view class="progress-text">正在生成坐标，请稍候...</view>
+    </view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="tips-section">
+    <view class="section-title">使用说明</view>
+    <view class="tips-list">
+      <view class="tip-item">1. CSV文件格式需与现有 houseData.csv 完全相同</view>
+      <view class="tip-item">2. 导入采用增量更新（merge模式），保留地图坐标、总平图、户型图等非CSV字段</view>
+      <view class="tip-item">3. 导入完成后自动生成排行榜和区域统计</view>
+      <view class="tip-item">4. 地图坐标生成：查询状态 → 仅生成缺失坐标 或 强制重新生成全部</view>
+      <view class="tip-item">5. 操作过程请勿关闭页面，云函数超时会在后台继续执行</view>
+      <view class="tip-item warn">⚠️ 安全提示：使用merge模式，不会覆盖现有非CSV数据，防止数据丢失</view>
+    </view>
+  </view>
+
+  <!-- 总平图上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">总平图上传</view>
+    <view class="upload-area" bindtap="chooseMasterplan">
+      <view class="upload-icon">🖼️</view>
+      <view class="upload-text">点击选择总平图</view>
+      <view class="upload-hint">图片文件名需包含楼盘中文名称</view>
+    </view>
+    
+    <!-- 上传进度 -->
+    <view class="progress-area" wx:if="{{masterplanUploading}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{masterplanProgress}}%"></view>
+      </view>
+      <view class="progress-text">上传中... {{masterplanProgress}}%</view>
+    </view>
+    
+    <!-- 上传结果 -->
+    <view class="masterplan-result" wx:if="{{masterplanResult}}">
+      <view class="result-card {{masterplanResult.success ? 'success' : 'fail'}}">
+        <view class="result-title">{{masterplanResult.projectName}}</view>
+        <view class="result-status">{{masterplanResult.success ? '上传成功' : masterplanResult.message}}</view>
+        <view class="result-action" wx:if="{{masterplanResult.project}}" bindtap="goToProject" data-project="{{masterplanResult.project}}">
+          点击查看项目详情 →
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 户型图上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">户型图上传</view>
+    <view class="upload-area" bindtap="chooseLayout">
+      <view class="upload-icon">📐</view>
+      <view class="upload-text">点击选择户型图</view>
+      <view class="upload-hint">图片文件名需包含楼盘名称和面积（如：xxx楼盘_165.png）</view>
+    </view>
+    
+    <!-- 上传进度 -->
+    <view class="progress-area" wx:if="{{layoutUploading}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{layoutProgress}}%"></view>
+      </view>
+      <view class="progress-text">上传中... {{layoutProgress}}%</view>
+    </view>
+    
+    <!-- 上传结果 -->
+    <view class="layout-result" wx:if="{{layoutResult}}">
+      <view class="result-card {{layoutResult.success ? 'success' : 'fail'}}">
+        <view class="result-title">{{layoutResult.projectName}} - {{layoutResult.area}}㎡</view>
+        <view class="result-status">{{layoutResult.success ? '上传成功' : layoutResult.message}}</view>
+        <view class="result-action" wx:if="{{layoutResult.project}}" bindtap="goToProject" data-project="{{layoutResult.project}}">
+          点击查看项目详情 →
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 批量更新户型图区域 -->
+  <view class="upload-section">
+    <view class="section-title">批量更新户型图</view>
+    <view class="btn-group">
+      <button class="action-btn primary" bindtap="batchUpdateMainLayouts" loading="{{mainLayoutsUpdating}}">批量更新（共250个楼盘）</button>
+    </view>
+
+    <!-- 上传进度 -->
+    <view class="progress-area" wx:if="{{mainLayoutsUpdating}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{mainLayoutsProgress}}%"></view>
+      </view>
+      <view class="progress-text">更新中... {{mainLayoutsProgress}}%</view>
+    </view>
+
+    <!-- 上传结果 -->
+    <view class="mainLayouts-result" wx:if="{{mainLayoutsResult}}">
+      <view class="result-card {{mainLayoutsResult.success ? 'success' : 'fail'}}">
+        <view class="result-title">更新完成</view>
+        <view class="result-status">
+          总数: {{mainLayoutsResult.total}} | 成功: {{mainLayoutsResult.successCount}} | 失败: {{mainLayoutsResult.failCount}} | 跳过: {{mainLayoutsResult.skipCount}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据快照区域 -->
+  <view class="upload-section">
+    <view class="section-title">数据快照</view>
+    <view class="btn-group">
+      <button class="action-btn primary" bindtap="saveDailySnapshot" loading="{{snapshotLoading}}">生成今日快照</button>
+    </view>
+
+    <!-- 快照结果 -->
+    <view class="snapshot-result" wx:if="{{snapshotResult}}">
+      <view class="result-card {{snapshotResult.success ? 'success' : 'fail'}}">
+        <view class="result-title">{{snapshotResult.success ? '快照已保存' : '保存失败'}}</view>
+        <view class="result-status" wx:if="{{snapshotResult.success}}">
+          日期: {{snapshotResult.date}} | 楼盘数: {{snapshotResult.count}}
+        </view>
+        <view class="result-status" wx:else>
+          {{snapshotResult.message}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 区域地图上传区域 -->
+  <view class="upload-section">
+    <view class="section-title">区域地图上传</view>
+    <view class="upload-area" bindtap="chooseRegionMap">
+      <view class="upload-icon">🗺️</view>
+      <view class="upload-text">点击选择区域地图</view>
+      <view class="upload-hint">上传后会显示在行政区页面顶部</view>
+    </view>
+    
+    <!-- 上传进度 -->
+    <view class="progress-area" wx:if="{{regionMapUploading}}">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{regionMapProgress}}%"></view>
+      </view>
+      <view class="progress-text">上传中... {{regionMapProgress}}%</view>
+    </view>
+    
+    <!-- 上传结果 -->
+    <view class="regionMap-result" wx:if="{{regionMapResult}}">
+      <view class="result-card {{regionMapResult.success ? 'success' : 'fail'}}">
+        <view class="result-title">{{regionMapResult.region}}</view>
+        <view class="result-status">{{regionMapResult.message}}</view>
+      </view>
+    </view>
+  </view>
+</view>

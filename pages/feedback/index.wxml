@@ -1,0 +1,32 @@
+<view class="feedback-container">
+  <view class="feedback-header">
+    <view class="header-title">感谢您的反馈</view>
+    <view class="header-desc">您的意见对我们非常重要</view>
+  </view>
+
+  <view class="feedback-form">
+    <t-textarea
+      value="{{content}}"
+      placeholder="{{placeholder}}"
+      maxlength="{{maxlength}}"
+      bind:change="onContentChange"
+      autosize
+    />
+    <view class="char-count">{{content.length}}/{{maxlength}}</view>
+  </view>
+
+  <view class="feedback-submit">
+    <t-button 
+      theme="primary" 
+      size="large" 
+      block 
+      loading="{{submitting}}"
+      disabled="{{submitting || !content.trim}}"
+      bind:click="onSubmit"
+    >
+      提交反馈
+    </t-button>
+  </view>
+
+  <t-message id="t-message"></t-message>
+</view>

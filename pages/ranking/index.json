@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "t-loading": "tdesign-miniprogram/loading/loading"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

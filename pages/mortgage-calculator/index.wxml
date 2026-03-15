@@ -1,0 +1,115 @@
+<view class="mortgage-calculator">
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-item">
+      <text class="input-label">贷款金额</text>
+      <view class="input-row">
+        <input 
+          class="input-field" 
+          type="digit" 
+          value="{{loanAmount}}" 
+          bindinput="onLoanAmountInput"
+          placeholder="请输入贷款金额"
+        />
+        <text class="input-unit">万元</text>
+      </view>
+    </view>
+
+    <view class="input-item">
+      <text class="input-label">贷款年限</text>
+      <view class="slider-section">
+        <slider 
+          class="slider" 
+          min="1" 
+          max="30" 
+          value="{{loanYears}}" 
+          bindchange="onYearsChange"
+          show-value="{{true}}"
+          activeColor="#0052d9"
+          backgroundColor="#e7e7e7"
+        />
+        <text class="slider-unit">年</text>
+      </view>
+    </view>
+
+    <view class="input-item">
+      <text class="input-label">贷款利率</text>
+      <view class="input-row">
+        <input 
+          class="input-field" 
+          type="digit" 
+          value="{{interestRate}}" 
+          bindinput="onRateInput"
+          placeholder="请输入年利率"
+        />
+        <text class="input-unit">%</text>
+      </view>
+      <view class="rate-tips">当前LPR利率参考: 3.1% (实际以银行为准)</view>
+    </view>
+
+    <view class="input-item">
+      <text class="input-label">还款方式</text>
+      <view class="radio-group">
+        <view 
+          class="radio-item {{repaymentType === 'equal' ? 'active' : ''}}" 
+          bindtap="onRepaymentTypeChange"
+          data-type="equal"
+        >
+          等额本息
+        </view>
+        <view 
+          class="radio-item {{repaymentType === 'principal' ? 'active' : ''}}" 
+          bindtap="onRepaymentTypeChange"
+          data-type="principal"
+        >
+          等额本金
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 计算按钮 -->
+  <view class="calculate-btn">
+    <button class="btn-primary" bindtap="calculate">开始计算</button>
+  </view>
+
+  <!-- 结果区域 -->
+  <view class="result-section" wx:if="{{showResult}}">
+    <view class="result-card">
+      <view class="result-main">
+        <text class="result-label">{{repaymentType === 'equal' ? '每月还款' : '首月还款'}}</text>
+        <text class="result-value">{{monthlyPayment}}</text>
+        <text class="result-unit">元</text>
+      </view>
+      <view class="result-detail">
+        <view class="detail-item">
+          <text class="detail-label">还款总额</text>
+          <text class="detail-value">{{totalPayment}}万元</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">支付利息</text>
+          <text class="detail-value">{{totalInterest}}万元</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 还款明细 -->
+    <view class="schedule-section">
+      <view class="section-title">还款明细</view>
+      <view class="schedule-header">
+        <text class="col">期数</text>
+        <text class="col">月供(元)</text>
+        <text class="col">本金(元)</text>
+        <text class="col">利息(元)</text>
+      </view>
+      <scroll-view class="schedule-list" scroll-y="true">
+        <view class="schedule-item" wx:for="{{schedule}}" wx:key="period">
+          <text class="col">{{item.period}}</text>
+          <text class="col">{{item.monthlyPayment}}</text>
+          <text class="col">{{item.principal}}</text>
+          <text class="col">{{item.interest}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

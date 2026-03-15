@@ -1,0 +1,45 @@
+---
+description: 代码包大小优化规则
+alwaysApply: true
+enabled: true
+---
+
+# 代码包大小优化规则
+
+## 强制要求
+
+### 1. 图片存储
+- **禁止**在代码包中存储超过 100KB 的图片
+- **必须**上传到云存储，使用 `cloud://` 协议路径
+- 本地路径仅用于开发阶段测试
+
+### 2. 云存储路径格式
+```
+cloud://环境ID.云存储域名/目录/文件名.扩展名
+```
+
+### 3. project.config.json 排除配置
+以下目录已在配置中排除，**不要删除**这些配置：
+- `cloudfunctions/` - 云函数
+- `cloudbase/` - 云开发配置
+- `scripts/` - 开发脚本
+- `rules/` - 开发规则
+- `temp/` - 临时文件
+- `static/images/projects/` - 楼盘图片
+
+### 4. 新增图片流程
+1. 先上传到云存储（使用 `manageStorage` 工具）
+2. 获取云存储路径
+3. 在代码中使用云存储路径
+4. 本地文件保留用于备份，但会被排除在打包之外
+
+## 代码包限制
+- 主包：≤ 2MB
+- 分包：≤ 2MB
+- 总大小：≤ 20MB
+
+## TDesign 组件
+`miniprogram_npm/tdesign-miniprogram/` 必须保留，引用格式：
+```json
+"t-component": "tdesign-miniprogram/component-name/component-name"
+```

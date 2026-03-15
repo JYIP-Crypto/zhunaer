@@ -1,0 +1,10 @@
+{
+  "name": "geocodeProjects",
+  "version": "1.0.0",
+  "description": "批量获取楼盘经纬度",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^0.27.2"
+  }
+}

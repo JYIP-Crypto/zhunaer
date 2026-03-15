@@ -1,0 +1,187 @@
+.map-page {
+  min-height: 100vh;
+  background: #f5f7fa;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 顶部标题栏 */
+.header {
+  position: relative;
+  padding: 80rpx 32rpx 32rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+}
+
+.header-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 4rpx;
+  margin-bottom: 12rpx;
+  position: relative;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.9);
+  position: relative;
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+/* 地图区域 */
+.map-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.map-wrapper {
+  width: 100%;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-image {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: saturate(0.9) hue-rotate(-5deg) brightness(1.02) contrast(1.05);
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+}
+
+.placeholder-text {
+  font-size: 28rpx;
+  color: #718096;
+}
+
+/* 侧边按钮 */
+.side-buttons {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  z-index: 20;
+}
+
+.side-left {
+  left: 20rpx;
+}
+
+.side-right {
+  right: 20rpx;
+}
+
+.side-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20rpx 18rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 16rpx rgba(102, 126, 234, 0.35);
+  transition: all 0.2s ease;
+  min-width: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(102, 126, 234, 0.5);
+}
+
+.btn-text {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 2rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 底部数据统计 */
+.stats-section {
+  flex-shrink: 0;
+  padding: 24rpx 0;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+}
+
+.stats-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 32rpx 24rpx;
+  margin: 0 16rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stats-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #667eea;
+  margin-bottom: 6rpx;
+  font-family: 'Noto Serif SC', serif;
+}
+
+.stats-label {
+  display: block;
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.stats-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: linear-gradient(to bottom, transparent, rgba(102, 126, 234, 0.2), transparent);
+  margin: 0 16rpx;
+}

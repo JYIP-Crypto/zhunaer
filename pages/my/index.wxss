@@ -1,0 +1,133 @@
+.my {
+    --td-navbar-bg-color: transparent;
+    background: #f5f5f5;
+    box-sizing: border-box;
+    min-height: 100vh;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 6px 0 28rpx;
+  text-align: center;
+}
+
+.page-title {
+  color: #fff;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+}
+
+.my-info,.my-service,.my-setting {
+    background-color: #fff
+}
+
+.my-info {
+    --td-spacer-1: 32rpx;
+    border-radius: 24rpx;
+    margin: 24rpx 32rpx 0rpx;
+    overflow: hidden;
+    padding-bottom: 32rpx
+}
+
+.my-info .cell-class-title {
+    font-weight: 600!important
+}
+
+.my-info .cell-class-center {
+    -webkit-align-items: center!important;
+    align-items: center!important;
+    display: -webkit-flex;
+    display: flex
+}
+
+.my-info .divider-class {
+    margin-bottom: 0!important;
+    margin-top: 0!important
+}
+
+.my-info .grid-class {
+    margin-top: 40rpx
+}
+
+.my-info .grid-item .t-grid-item__content {
+    padding: 0!important
+}
+
+.my-info .split-line {
+    border-right: 1px solid #e7e7e7
+}
+
+.my-info__person .name {
+    color: #000000e6;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 48rpx
+}
+
+.my-info__person .tags {
+    --td-text-color-primary: #000000e6;
+    --td-tag-medium-font-size: 20rpx;
+    --td-tag-medium-icon-size: 24rpx;
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 16rpx
+}
+
+.my-info__person .tag:not(:last-child) {
+    margin-right: 16rpx
+}
+
+.my-service {
+    border-radius: 24rpx;
+    margin: 32rpx;
+    overflow: hidden;
+    padding-bottom: 24rpx
+}
+
+.my-service__list-item .t-grid-item__content {
+    padding-bottom: 24rpx!important
+}
+
+.my-service__list-item .t-grid-item__text {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    height: auto!important;
+    line-height: 1.4;
+    min-height: 40rpx;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.my-service--tips {
+    color: #000000e6;
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-top: 32rpx;
+    padding-left: 40rpx
+}
+
+.my-setting {
+    border-radius: 24rpx;
+    margin: 32rpx;
+    overflow: hidden
+}
+
+.my-setting--tips {
+    color: #000000e6;
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-top: 0;
+    padding-left: 40rpx;
+    padding-top: 32rpx
+}
+
+.my-setting t-cell-group {
+    margin-top: 0
+}

@@ -1,0 +1,61 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header" style="padding-top: {{statusBarHeight + 4}}px;">
+    <view class="app-title">住哪儿</view>
+  </view>
+
+  <!-- 顶部：认购排行榜 -->
+  <view class="ranking-section">
+    <view class="section-header">
+      <text class="section-title">认购排行榜</text>
+    </view>
+    
+    <view class="icon-bar">
+      <view class="icon-item" bindtap="openRanking" data-type="yesterdaySub">
+        <text class="icon-emoji">📅</text>
+        <text class="icon-text">昨日认购</text>
+      </view>
+      <view class="icon-item" bindtap="openRanking" data-type="marchSub">
+        <text class="icon-emoji">📊</text>
+        <text class="icon-text">本月认购</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 中部：成交（签约）排行榜 -->
+  <view class="ranking-section">
+    <view class="section-header">
+      <text class="section-title">成交（签约）排行榜</text>
+    </view>
+    
+    <view class="icon-bar">
+      <view class="icon-item" bindtap="openRanking" data-type="marchDeal">
+        <text class="icon-emoji">📋</text>
+        <text class="icon-text">本月成交</text>
+      </view>
+      <view class="icon-item" bindtap="openRanking" data-type="y2026Deal">
+        <text class="icon-emoji">📈</text>
+        <text class="icon-text">本年成交</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 下部：关注排行榜 -->
+  <view class="ranking-section">
+    <view class="section-header">
+      <text class="section-title">关注排行榜</text>
+    </view>
+    
+    <view class="icon-bar">
+      <view class="icon-item" bindtap="openRanking" data-type="favorite">
+        <text class="icon-emoji">❤️</text>
+        <text class="icon-text">关注排行</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-mask">
+    <t-loading theme="circular" size="40rpx" text="加载中..."></t-loading>
+  </view>
+</view>

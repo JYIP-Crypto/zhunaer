@@ -1,0 +1,9 @@
+{
+  "name": "validateProjectData",
+  "version": "1.0.0",
+  "description": "数据完整性校验",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

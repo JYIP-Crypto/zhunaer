@@ -1,0 +1,29 @@
+.home-navbar {
+    --td-drawer-title-font-size: 48rpx
+}
+
+.home-navbar .t-navbar__left {
+    margin-left: 12rpx
+}
+
+.home-navbar__icon {
+    padding: 12rpx
+}
+
+.home-navbar__left {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    padding: 0 16rpx
+}
+
+.home-navbar__left .t-search {
+    --td-search-height: 64rpx;
+    --td-search-font-size: 12px;
+    width: 375rpx
+}
+
+.home-navbar__left .t-search .t-icon {
+    font-size: 16px!important
+}

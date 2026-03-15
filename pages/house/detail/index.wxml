@@ -1,0 +1,127 @@
+<view class="house-detail-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="header-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="header-content">
+      <text class="header-title">{{project.name}}</text>
+      <text class="header-subtitle">{{project.region}} · {{project.subarea}}</text>
+    </view>
+    <!-- 地图按钮 -->
+    <view class="header-map" bindtap="openLocation">
+      <text class="map-icon">📍</text>
+    </view>
+    <!-- 关注按钮 -->
+    <view class="header-follow {{isFollowed ? 'followed' : ''}}" bindtap="toggleFollow">
+      <text class="follow-icon">{{isFollowed ? '❤️' : '🤍'}}</text>
+      <text class="follow-text">{{isFollowed ? '已关注' : '关注'}}</text>
+    </view>
+  </view>
+
+  <!-- 楼盘概览 -->
+  <view class="project-overview" wx:if="{{project}}">
+    <view class="overview-item" wx:for="{{overviewStats}}" wx:key="label">
+      <text class="overview-value">{{item.value}}</text>
+      <text class="overview-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="40px" text="加载中..." />
+  </view>
+
+  <block wx:else>
+    <!-- 总平图展示 -->
+    <view class="section-card" wx:if="{{project}}">
+      <view class="section-header">
+        <text class="section-title">总平图展示</text>
+      </view>
+      <view class="masterplan-area">
+        <view class="masterplan-placeholder" wx:if="{{!project.masterplanFileId}}">
+          <text class="placeholder-icon">🖼️</text>
+          <text class="placeholder-text">暂无总平图</text>
+        </view>
+        <image
+          wx:else
+          class="masterplan-image"
+          src="{{project.masterplanFileId}}"
+          mode="aspectFit"
+          bindtap="previewMasterplan"
+        />
+      </view>
+    </view>
+
+    <!-- 在售主力户型 -->
+    <view class="section-card" wx:if="{{project.mainLayouts && project.mainLayouts.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">在售主力户型</text>
+        <text class="section-tip">点击面积查看户型图</text>
+      </view>
+      <view class="main-layouts">
+        <view
+          class="layout-item"
+          wx:for="{{project.mainLayouts}}"
+          wx:key="area"
+          data-layout="{{item}}"
+          bindtap="showLayoutImage"
+        >
+          <text class="layout-area">{{item.area}}</text>
+          <text class="layout-unit">㎡</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 在售面积段详情 -->
+    <view class="section-card" wx:if="{{project.areaRanges && project.areaRanges.length > 0}}">
+      <view class="section-header clickable" bindtap="goToAreaDetail">
+        <text class="section-title">在售面积段详情</text>
+        <view class="section-arrow">
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+      <view class="area-preview" bindtap="goToAreaDetail">
+        <text class="area-preview-action">点击查看详情</text>
+      </view>
+    </view>
+
+    <!-- 项目动态 -->
+    <view class="section-card" wx:if="{{project.projectNews}}">
+      <view class="section-header">
+        <text class="section-title">项目动态</text>
+      </view>
+      <view class="project-news">
+        <text class="news-text">{{project.projectNews}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && !project}}">
+    <text class="empty-text">楼盘信息不存在</text>
+  </view>
+
+  <!-- 户型图悬浮窗 -->
+  <view class="layout-modal {{showLayoutModal ? 'show' : ''}}" catchtap="hideLayoutModal">
+    <view class="layout-modal-content" catchtap="stopPropagation">
+      <view class="layout-modal-header">
+        <text class="layout-modal-title">{{currentLayout.area}}㎡ 户型图</text>
+        <view class="layout-modal-close" catchtap="hideLayoutModal">
+          <text class="close-icon">×</text>
+        </view>
+      </view>
+      <view class="layout-modal-body">
+        <view class="layout-image-placeholder" wx:if="{{!currentLayout.imageFileId}}">
+          <text class="placeholder-icon">📄</text>
+          <text class="placeholder-text">户型图待上传</text>
+        </view>
+        <image
+          wx:else
+          class="layout-image"
+          src="{{currentLayout.imageFileId}}"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+  </view>
+</view>

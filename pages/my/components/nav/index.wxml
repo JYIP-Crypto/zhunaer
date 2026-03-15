@@ -1,0 +1,5 @@
+<view class="nav-container">
+  <view class="nav-content">
+    <view class="nav-title">{{title}}</view>
+  </view>
+</view>

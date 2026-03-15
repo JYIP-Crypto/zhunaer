@@ -1,0 +1,66 @@
+<view class="my">
+  <!-- 页面标题 -->
+  <view class="page-header" style="padding-top: {{statusBarHeight + 4}}px;">
+    <view class="page-title">住哪儿</view>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="my-info">
+    <block wx:if="{{isLoad}}">
+      <!-- 已登录 -->
+      <t-cell-group>
+        <t-cell class="cell-class-center" bind:click="onNavigateTo">
+          <t-avatar slot="left-icon" image="{{personalInfo.image}}" size="80rpx"></t-avatar>
+          <view slot="title" class="my-info__person">
+            <view class="name">{{personalInfo.name}}</view>
+            <view class="tags">
+              <t-tag class="tag" variant="light" theme="primary" size="small">{{personalInfo.star}}</t-tag>
+              <t-tag class="tag" variant="light" theme="primary" size="small">{{personalInfo.city}}</t-tag>
+            </view>
+          </view>
+          <t-icon slot="note" name="chevron-right" size="40rpx" color="#bbb"></t-icon>
+        </t-cell>
+      </t-cell-group>
+    </block>
+    <block wx:else>
+      <!-- 未登录 -->
+      <t-cell-group>
+        <t-cell bind:click="onLogin">
+          <t-avatar slot="left-icon" icon="user" size="80rpx"></t-avatar>
+          <view slot="title">点击登录</view>
+          <t-icon slot="note" name="chevron-right" size="40rpx" color="#bbb"></t-icon>
+        </t-cell>
+      </t-cell-group>
+    </block>
+  </view>
+
+  <!-- 服务列表 -->
+  <view class="my-service">
+    <view class="my-service--tips">常用工具</view>
+    <t-grid column="2" border="{{false}}">
+      <block wx:for="{{serviceList}}" wx:key="type">
+        <t-grid-item
+          class="my-service__list-item"
+          icon="{{item.icon}}"
+          text="{{item.name}}"
+          data-data="{{item}}"
+          bind:click="onServiceClick"
+        />
+      </block>
+    </t-grid>
+  </view>
+
+  <!-- 设置 -->
+  <view class="my-setting">
+    <view class="my-setting--tips">其他</view>
+    <t-cell-group>
+      <t-cell title="用户协议" arrow hover bind:click="onAgreement" />
+      <t-cell title="隐私政策" arrow hover bind:click="onPrivacy" />
+      <t-cell title="意见反馈" arrow hover bind:click="onFeedback" />
+      <t-cell title="联系客服" arrow hover bind:click="onContactService" />
+    </t-cell-group>
+  </view>
+
+  <!-- Toast -->
+  <t-toast id="t-toast"></t-toast>
+</view>

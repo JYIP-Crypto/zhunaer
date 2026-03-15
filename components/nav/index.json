@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "usingComponents": {
+    "t-navbar": "../../miniprogram_npm/tdesign-miniprogram/navbar/navbar",
+    "t-icon": "../../miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-drawer": "../../miniprogram_npm/tdesign-miniprogram/drawer/drawer",
+    "t-search": "../../miniprogram_npm/tdesign-miniprogram/search/search",
+    "t-toast": "../../miniprogram_npm/tdesign-miniprogram/toast/toast"
+  }
+}

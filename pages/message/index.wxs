@@ -1,0 +1,16 @@
+function computeUnreadNum(messages) {
+  var cnt = 0;
+  for (var i = 0; i < messages.length; i++)
+    if (!messages[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].read) cnt++;;
+  return (cnt)
+};
+
+function isRead(messages) {
+  for (var i = 0; i < messages.length; i++)
+    if (!messages[((nt_1 = (i), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].read) return (false);;
+  return (true)
+};
+module.exports = ({
+  computeUnreadNum: computeUnreadNum,
+  isRead: isRead,
+});

@@ -1,0 +1,8 @@
+.custom-tab-bar {
+    --td-tab-bar-height: 112rpx
+}
+
+.custom-tab-bar-item {
+    margin: 0;
+    padding: 16rpx 24rpx
+}

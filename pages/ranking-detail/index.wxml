@@ -1,0 +1,54 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{rankingTitle}}</text>
+    <text class="page-subtitle">TOP{{rankingLimit}}</text>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="ranking-list">
+    <!-- 水印层 - 覆盖在内容上方 -->
+    <view class="watermark-layer">
+      <view class="watermark" wx:for="{{watermarkText}}" wx:key="id">{{item.text}}</view>
+    </view>
+
+    <block wx:if="{{rankingData.length > 0}}">
+      <view
+        wx:for="{{rankingData}}"
+        wx:for-index="idx"
+        wx:key="name"
+        class="ranking-item"
+        bindtap="goProjectDetail"
+        data-name="{{item.name}}"
+        data-region="{{item.region}}"
+        data-subarea="{{item.subarea}}"
+      >
+        <!-- 排名徽章 -->
+        <view class="rank-badge {{item.rankClass}}">{{item.rank}}</view>
+        
+        <!-- 项目信息 -->
+        <view class="project-info">
+          <text class="project-name">{{item.name}}</text>
+          <text class="project-location">{{item.region}} · {{item.subarea}}</text>
+        </view>
+        
+        <!-- 数值区域 -->
+        <view class="value-section">
+          <text class="project-value">{{item.value}}</text>
+          <text class="value-unit">{{rankingType === 'favorite' ? '人关注' : '套'}}</text>
+          <view class="rank-change {{item.changeClass}}">
+            <text class="rank-change-text">{{item.changeText}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="empty-tip">暂无数据</view>
+    </block>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-mask">
+    <t-loading theme="circular" size="40rpx" text="加载中..."></t-loading>
+  </view>
+</view>

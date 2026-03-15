@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "楼盘列表",
+  "usingComponents": {
+    "t-cell": "../../../miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-cell-group": "../../../miniprogram_npm/tdesign-miniprogram/cell-group/cell-group",
+    "t-loading": "../../../miniprogram_npm/tdesign-miniprogram/loading/loading",
+    "t-empty": "../../../miniprogram_npm/tdesign-miniprogram/empty/empty"
+  }
+}

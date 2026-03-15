@@ -1,0 +1,40 @@
+<view class="calculator">
+  <!-- 显示区域 -->
+  <view class="display">
+    <view class="display-expression">{{expression}}</view>
+    <view class="display-result">{{display}}</view>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="buttons">
+    <view class="button-row">
+      <view class="button func" bindtap="onClear">C</view>
+      <view class="button func" bindtap="onDelete">⌫</view>
+      <view class="button func" bindtap="onPercent">%</view>
+      <view class="button operator" bindtap="onOperator" data-op="÷">÷</view>
+    </view>
+    <view class="button-row">
+      <view class="button" bindtap="onNumber" data-num="7">7</view>
+      <view class="button" bindtap="onNumber" data-num="8">8</view>
+      <view class="button" bindtap="onNumber" data-num="9">9</view>
+      <view class="button operator" bindtap="onOperator" data-op="×">×</view>
+    </view>
+    <view class="button-row">
+      <view class="button" bindtap="onNumber" data-num="4">4</view>
+      <view class="button" bindtap="onNumber" data-num="5">5</view>
+      <view class="button" bindtap="onNumber" data-num="6">6</view>
+      <view class="button operator" bindtap="onOperator" data-op="-">−</view>
+    </view>
+    <view class="button-row">
+      <view class="button" bindtap="onNumber" data-num="1">1</view>
+      <view class="button" bindtap="onNumber" data-num="2">2</view>
+      <view class="button" bindtap="onNumber" data-num="3">3</view>
+      <view class="button operator" bindtap="onOperator" data-op="+">+</view>
+    </view>
+    <view class="button-row">
+      <view class="button" bindtap="onNumber" data-num="0">0</view>
+      <view class="button" bindtap="onDot">.</view>
+      <view class="button operator equal" bindtap="onEqual">=</view>
+    </view>
+  </view>
+</view>

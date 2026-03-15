@@ -1,0 +1,74 @@
+<view class="map-page">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <text class="header-title">南京选房地图</text>
+    <text class="header-subtitle">点击行政区进入微板块</text>
+  </view>
+
+  <!-- 地图区域 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="40px" text="加载中..." />
+  </view>
+
+  <view wx:else class="map-section">
+    <view class="map-wrapper">
+      <!-- 地图图片 -->
+      <image 
+        wx:if="{{currentRegionMap}}"
+        class="map-image" 
+        src="{{currentRegionMap}}" 
+        mode="aspectFit" 
+      />
+      <view wx:else class="map-placeholder">
+        <text class="placeholder-text">暂无地图</text>
+      </view>
+
+      <!-- 左侧行政区按钮 -->
+      <view class="side-buttons side-left">
+        <view 
+          wx:for="{{leftRegions}}" 
+          wx:key="name"
+          class="side-btn"
+          data-region="{{item.name}}"
+          bindtap="goSubareas"
+        >
+          <text class="btn-text">{{item.name}}</text>
+        </view>
+      </view>
+
+      <!-- 右侧行政区按钮 -->
+      <view class="side-buttons side-right">
+        <view 
+          wx:for="{{rightRegions}}" 
+          wx:key="name"
+          class="side-btn"
+          data-region="{{item.name}}"
+          bindtap="goSubareas"
+        >
+          <text class="btn-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部数据统计 -->
+  <view wx:if="{{!loading}}" class="stats-section">
+    <view class="stats-card">
+      <view class="stats-item">
+        <text class="stats-value">{{stats.totalProjects}}</text>
+        <text class="stats-label">主要在售楼盘数</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value">{{stats.marchSubs}}</text>
+        <text class="stats-label">本月认购数</text>
+      </view>
+      <view class="stats-divider"></view>
+      <view class="stats-item">
+        <text class="stats-value">{{stats.totalInventory}}</text>
+        <text class="stats-label">库存套数</text>
+      </view>
+    </view>
+  </view>
+</view>

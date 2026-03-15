@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="button-group">
+    <button type="primary" bindtap="testSaveDailyStats">1. 生成今日快照</button>
+    <button type="default" bindtap="testQueryDailyStats">2. 查询 dailyStats</button>
+    <button type="default" bindtap="testQueryProjects">3. 查询 projects</button>
+    <button type="default" bindtap="testCalculateRankChange">4. 测试排行榜</button>
+    <button type="warn" bindtap="clearLog">清空日志</button>
+  </view>
+  
+  <view class="log-container">
+    <text class="log-title">日志输出：</text>
+    <text class="log-content">{{log}}</text>
+  </view>
+</view>

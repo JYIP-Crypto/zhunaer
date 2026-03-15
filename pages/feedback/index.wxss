@@ -1,0 +1,40 @@
+.feedback-container {
+  min-height: 100vh;
+  background-color: #f5f7fa;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+.feedback-header {
+  margin-bottom: 32rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 8rpx;
+}
+
+.header-desc {
+  font-size: 26rpx;
+  color: #718096;
+}
+
+.feedback-form {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 24rpx;
+  color: #a0aec0;
+  margin-top: 16rpx;
+}
+
+.feedback-submit {
+  margin-top: 40rpx;
+}

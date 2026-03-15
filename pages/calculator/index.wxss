@@ -1,0 +1,86 @@
+.calculator {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+}
+
+.display {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 32rpx;
+  padding-bottom: 48rpx;
+}
+
+.display-expression {
+  font-size: 32rpx;
+  color: #8e8e93;
+  margin-bottom: 16rpx;
+  min-height: 44rpx;
+}
+
+.display-result {
+  font-size: 96rpx;
+  font-weight: 300;
+  color: #fff;
+  word-break: break-all;
+  text-align: right;
+}
+
+.buttons {
+  padding: 16rpx;
+  background: #000;
+}
+
+.button-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.button-row:last-child {
+  margin-bottom: 0;
+}
+
+.button {
+  flex: 1;
+  height: 144rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  font-weight: 400;
+  color: #fff;
+  background: #333;
+  border-radius: 72rpx;
+  margin: 0 8rpx;
+  transition: background 0.15s;
+}
+
+.button:active {
+  background: #4a4a4a;
+}
+
+.button.func {
+  background: #a5a5a5;
+  color: #000;
+}
+
+.button.func:active {
+  background: #c7c7c7;
+}
+
+.button.operator {
+  background: #ff9500;
+  color: #fff;
+}
+
+.button.operator:active {
+  background: #ffab3d;
+}
+
+.button.equal {
+  flex: 2;
+}

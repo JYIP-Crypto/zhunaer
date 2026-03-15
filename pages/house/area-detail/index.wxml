@@ -1,0 +1,85 @@
+<view class="area-detail-container">
+  <!-- 顶部导航 -->
+  <view class="header">
+    <view class="header-back" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="header-content">
+      <text class="header-title">{{projectName}}</text>
+      <text class="header-subtitle">在售面积段详情</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tip-banner">
+    <text class="tip-text">仅显示有库存的面积段</text>
+  </view>
+
+  <!-- 面积段列表 -->
+  <view class="area-list" wx:if="{{areaRanges.length > 0}}">
+    <view class="area-card" wx:for="{{areaRanges}}" wx:key="range">
+      <view class="area-header">
+        <view class="area-name">
+          <text class="name-text">{{item.range}}</text>
+        </view>
+        <view class="area-price-wrapper">
+          <view class="area-price">
+            <text class="price-value">{{item.price}}</text>
+            <text class="price-unit">元/㎡</text>
+          </view>
+          <view class="price-reference">
+            <text class="reference-text">参考单价</text>
+            <text class="reference-icon" bindtap="showPriceTip">ℹ️</text>
+          </view>
+        </view>
+      </view>
+      <view class="area-stats">
+        <view class="stat-row">
+          <view class="stat-item">
+            <text class="stat-label">供应套数</text>
+            <text class="stat-value">{{item.supply || 0}}套</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">成交套数</text>
+            <text class="stat-value">{{item.dealCount || 0}}套</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">存量套数</text>
+            <text class="stat-value">{{item.inventory || 0}}套</text>
+          </view>
+        </view>
+        <view class="stat-row">
+          <view class="stat-item">
+            <text class="stat-label">3月认购</text>
+            <text class="stat-value">{{item.marchSub || 0}}套</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">3月成交</text>
+            <text class="stat-value">{{item.marchDeal || 0}}套</text>
+          </view>
+          <view class="stat-item">
+            <text class="stat-label">2026年成交</text>
+            <text class="stat-value">{{item.y2026Deal || 0}}套</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && areaRanges.length === 0}}">
+    <text class="empty-text">暂无存量房源</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <t-loading theme="circular" size="40px" text="加载中..." />
+  </view>
+
+  <!-- 价格提示悬浮框 -->
+  <view class="price-tip-modal {{showPriceTip ? 'show' : ''}}" catchtap="hidePriceTip">
+    <view class="price-tip-content" catchtap="stopPropagation">
+      <text class="price-tip-text">该价格仅供参考，实际价格以开发商售楼处公示为准</text>
+    </view>
+  </view>
+</view>

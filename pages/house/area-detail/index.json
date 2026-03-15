@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "在售面积段详情",
+  "usingComponents": {
+    "t-loading": "tdesign-miniprogram/loading/loading"
+  }
+}

@@ -1,0 +1,106 @@
+<view class="home-container">
+  <!-- 下拉刷新 -->
+  <scroll-view 
+    scroll-y="{{true}}" 
+    refresher-enabled="{{true}}" 
+    refresher-triggered="{{enable}}" 
+    bindrefresherrefresh="onRefresh"
+    style="height: 100vh;"
+  >
+    <!-- 头部 -->
+    <view class="home-header" style="padding-top: {{statusBarHeight + 4}}px;">
+      <view class="app-title">住哪儿</view>
+    </view>
+
+    <!-- 搜索栏 -->
+    <view class="search-section">
+      <view class="search-bar" bindtap="goSearch">
+        <text class="search-icon">🔍</text>
+        <text class="search-placeholder">搜索楼盘、区域、板块</text>
+      </view>
+    </view>
+
+    <!-- 主内容区 -->
+    <view class="home-content">
+      <!-- 选房地图入口 -->
+      <view class="house-search-entry" bindtap="goHouseMap">
+        <view class="entry-icon">
+          <image class="logo-img" src="/static/images/logo.jpg" mode="aspectFill"></image>
+        </view>
+        <view class="entry-content">
+          <view class="entry-title">选房地图</view>
+          <view class="entry-desc">根据区域开始您的选房之旅</view>
+        </view>
+        <view class="entry-arrow">›</view>
+      </view>
+
+      <!-- 标签页 -->
+      <view class="tabs-container">
+        <view class="tabs-header">
+          <view class="tab-item {{currentTab === 'recommend' ? 'active' : ''}}" bindtap="switchTab" data-tab="recommend">楼盘推荐</view>
+          <view class="tab-item {{currentTab === 'follow' ? 'active' : ''}}" bindtap="switchTab" data-tab="follow">我的关注</view>
+        </view>
+
+        <!-- 楼盘推荐内容 -->
+        <view class="tab-content" wx:if="{{currentTab === 'recommend'}}">
+          <view class="recommend-section">
+            <!-- 实际楼盘 -->
+            <view class="project-card" wx:for="{{recommendProjects}}" wx:key="id" bindtap="goProjectDetail" data-project="{{item}}">
+              <view class="project-image">
+                <image class="project-img" src="{{item.image}}" mode="aspectFill"></image>
+                <view wx:if="{{item.isHot}}" class="project-tag">热门</view>
+              </view>
+              <view class="project-info">
+                <view class="project-name">{{item.name}}</view>
+                <view class="project-location">{{item.region}} · {{item.subarea}}</view>
+                <view class="project-stats">
+                  <view class="project-price">{{item.price}}元/㎡</view>
+                </view>
+              </view>
+            </view>
+            
+            <!-- 敬请期待占位（2个） -->
+            <view class="project-card project-placeholder" wx:for="{{[1,2]}}" wx:key="*this" wx:if="{{recommendProjects.length < 4}}">
+              <view class="project-image placeholder-image">
+                <text class="placeholder-icon">🏗️</text>
+              </view>
+              <view class="project-info">
+                <view class="project-name">敬请期待</view>
+                <view class="project-location">更多优质楼盘即将上线</view>
+                <view class="project-stats">
+                  <view class="project-price-placeholder">--</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 我的关注内容 -->
+        <view class="tab-content" wx:if="{{currentTab === 'follow'}}">
+          <view class="follow-section">
+            <view class="project-card" wx:for="{{followedProjects}}" wx:key="id" bindtap="goProjectDetail" data-project="{{item}}">
+              <view class="project-image">
+                <image class="project-img" src="{{item.image || '/static/images/projects/default.jpg'}}" mode="aspectFill"></image>
+                <view class="unfollow-btn" catchtap="unfollowProject" data-project="{{item}}">
+                  <text class="unfollow-icon">✕</text>
+                </view>
+              </view>
+              <view class="project-info">
+                <view class="project-name">{{item.name}}</view>
+                <view class="project-location">{{item.region}} · {{item.subarea}}</view>
+                <view class="project-stats">
+                  <view class="project-price">{{item.price}}元/㎡</view>
+                </view>
+              </view>
+            </view>
+            <view class="empty-tip" wx:if="{{followedProjects.length === 0}}">
+              <view class="empty-icon">⭐</view>
+              <view class="empty-title">暂无关注楼盘</view>
+              <view class="empty-desc">去看看推荐楼盘吧</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

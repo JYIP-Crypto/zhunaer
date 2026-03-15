@@ -1,0 +1,106 @@
+<view class="search-page">
+  <!-- 搜索框 -->
+  <view class="search-header">
+    <t-search 
+      placeholder="搜索楼盘、区域、板块" 
+      value="{{keyword}}"
+      bind:submit="onSearch"
+      bind:change="onInputChange"
+    />
+  </view>
+
+  <!-- 遮罩层（点击关闭实时搜索结果） -->
+  <view wx:if="{{showRealtimeResult}}" class="mask-layer" bindtap="hideRealtimeResult"></view>
+
+  <!-- 实时搜索结果 -->
+  <view wx:if="{{showRealtimeResult}}" class="realtime-result">
+    <view 
+      wx:for="{{realtimeResult}}" 
+      wx:key="id"
+      class="result-item-mini {{selectedIndex === index ? 'selected' : ''}}"
+      bindtap="selectRealtimeResult"
+      data-item="{{item}}"
+    >
+      <view class="item-content">
+        <text class="item-name-mini">{{item.name}}</text>
+        <text class="item-location-mini">{{item.region}} · {{item.subarea}}</text>
+      </view>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{searchResult.length > 0}}" class="search-result">
+    <view class="result-header">
+      <view class="back-btn" bindtap="resetSearch">
+        <text class="back-icon">←</text>
+        <text class="back-text">返回</text>
+      </view>
+      <text class="result-count">找到 {{searchResult.length}} 个结果</text>
+    </view>
+    <view class="result-list">
+      <view 
+        wx:for="{{searchResult}}" 
+        wx:key="id"
+        class="result-item"
+        bindtap="goProjectDetail"
+        data-item="{{item}}"
+      >
+        <image class="item-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-location">{{item.region}} · {{item.subarea}}</view>
+          <view class="item-price">¥{{item.price}}万/㎡</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无结果 -->
+  <view wx:elif="{{keyword && !searching && searchResult.length === 0}}" class="empty-wrap">
+    <t-empty description="未找到相关楼盘" />
+  </view>
+
+  <!-- 默认状态：搜索历史和项目标签 -->
+  <view wx:else class="search-default">
+    <!-- 搜索历史 -->
+    <view wx:if="{{searchHistory.length > 0}}" class="history-section">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <text class="clear-btn" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <t-tag 
+          wx:for="{{searchHistory}}" 
+          wx:key="*this"
+          variant="light" 
+          theme="primary"
+          data-keyword="{{item}}"
+          bindtap="onHistoryTap"
+        >{{item}}</t-tag>
+      </view>
+    </view>
+
+    <!-- 项目标签 -->
+    <view class="tags-section">
+      <view class="section-header">
+        <text class="section-title">项目标签</text>
+      </view>
+      <view class="tag-list">
+        <t-tag 
+          wx:for="{{projectTags}}" 
+          wx:key="*this"
+          variant="outline" 
+          theme="primary"
+          data-tag="{{item}}"
+          bindtap="onTagTap"
+        >{{item}}</t-tag>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{searchHistory.length === 0}}" class="empty-state">
+      <text class="empty-text">输入楼盘名称、区域或板块开始搜索</text>
+    </view>
+  </view>
+</view>

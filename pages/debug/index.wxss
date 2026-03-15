@@ -1,0 +1,33 @@
+.container {
+  padding: 20rpx;
+}
+
+.button-group {
+  margin-bottom: 30rpx;
+}
+
+.button-group button {
+  margin-bottom: 20rpx;
+}
+
+.log-container {
+  background-color: #f5f5f5;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  min-height: 400rpx;
+}
+
+.log-title {
+  font-weight: bold;
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.log-content {
+  font-size: 24rpx;
+  font-family: monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.5;
+}
